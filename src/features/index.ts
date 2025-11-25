@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { handleAddImageDimensions } from './commands';
+import { handlePrintImage } from './print';
 import { initDecorator, updateDecorations, disposeDecorator } from './decorator';
 
 // 装饰类型
@@ -17,10 +18,16 @@ export function setupImageDimensionsFeature(context: vscode.ExtensionContext): v
         'vue-image-dimensions.addImageDimensions',
         handleAddImageDimensions
     );
+    
+    const printDisposable = vscode.commands.registerCommand(
+        'vue-image-dimensions.printImage',
+        handlePrintImage
+    );
 
     // 添加事件监听
     context.subscriptions.push(
         disposable,
+        printDisposable,
 
         // 光标位置变化监听
         vscode.window.onDidChangeTextEditorSelection(event => {

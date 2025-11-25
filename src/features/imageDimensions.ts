@@ -11,10 +11,8 @@ export interface ImageDimensions {
     height: number;
 }
 
-/**
- * 查找图片文件并获取其尺寸
- */
-export async function getImageDimensions(imagePath: string, documentUri: vscode.Uri): Promise<ImageDimensions> {
+
+export async function resolveImageFullPath(imagePath: string, documentUri: vscode.Uri): Promise<string> {
     // 获取图片的完整路径
     const workspaceFolder = vscode.workspace.getWorkspaceFolder(documentUri)?.uri.fsPath;
     if (!workspaceFolder) {
@@ -28,6 +26,15 @@ export async function getImageDimensions(imagePath: string, documentUri: vscode.
     if (!fullImagePath) {
         throw new Error(`在 src/assets 目录下找不到图片文件: ${imagePath},请检查图片是否在 src/assets 目录下`);
     }
+
+    return fullImagePath;
+}
+
+/**
+ * 查找图片文件并获取其尺寸
+ */
+export async function getImageDimensions(imagePath: string, documentUri: vscode.Uri): Promise<ImageDimensions> {
+    const fullImagePath = await resolveImageFullPath(imagePath, documentUri);
 
     // 获取fullImagePath图片尺寸
     // const dimensions = sizeOf(fullImagePath);
